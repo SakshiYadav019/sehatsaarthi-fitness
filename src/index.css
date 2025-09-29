@@ -1,0 +1,147 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    overflow-x: hidden;
+    background: #0a0a0a;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  
+  /* Ensure crisp text rendering */
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Poppins', system-ui, sans-serif;
+    text-rendering: optimizeLegibility;
+  }
+  
+  /* Stadium-specific text styling */
+  .text-shadow-lg {
+    text-shadow: 
+      0 0 10px rgba(0, 0, 0, 0.8),
+      0 4px 8px rgba(0, 0, 0, 0.6),
+      0 8px 16px rgba(0, 0, 0, 0.4);
+  }
+}
+
+@layer components {
+  .fade-in {
+    animation: fadeIn 1s ease-out forwards;
+  }
+  
+  .slide-up {
+    animation: slideUp 1s ease-out forwards;
+  }
+  
+  .glass-effect {
+    @apply bg-white/10 backdrop-blur-lg border border-white/20;
+  }
+  
+  /* Custom Cursor Styles */
+  :root {
+    --cursor-display: block;
+  }
+  
+  .custom-cursor {
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: all 0.1s ease-out;
+    display: var(--cursor-display);
+  }
+  
+  .cursor-icon {
+    filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.3));
+    animation: cursorPulse 2s ease-in-out infinite;
+  }
+  
+  .cursor-glow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    opacity: 0.6;
+    animation: glowPulse 2s ease-in-out infinite;
+  }
+  
+  .pointer-glow {
+    width: 32px;
+    height: 32px;
+    background: radial-gradient(circle, rgba(139, 92, 246, 0.4) 0%, transparent 70%);
+  }
+  
+  .text-glow {
+    width: 28px;
+    height: 28px;
+    background: radial-gradient(circle, rgba(16, 185, 129, 0.4) 0%, transparent 70%);
+  }
+  
+  .meditation-glow {
+    width: 36px;
+    height: 36px;
+    background: radial-gradient(circle, rgba(236, 72, 153, 0.4) 0%, transparent 70%);
+  }
+  
+  .default-glow {
+    width: 24px;
+    height: 24px;
+    background: radial-gradient(circle, rgba(249, 115, 22, 0.4) 0%, transparent 70%);
+  }
+  
+  /* Hide default cursor */
+  * {
+    cursor: none !important;
+  }
+  
+  /* Ensure cursor works on all elements */
+  .clickable {
+    cursor: none !important;
+  }
+  
+  .meditation-zone {
+    cursor: none !important;
+  }
+  
+  .text-element {
+    cursor: none !important;
+  }
+}
+
+/* Custom athlete silhouettes as CSS shapes */
+.athlete-runner::before {
+  content: '';
+  position: absolute;
+  width: 60px;
+  height: 80px;
+  background: linear-gradient(45deg, rgba(139, 92, 246, 0.3), rgba(0, 245, 255, 0.2));
+  clip-path: polygon(30% 0%, 50% 10%, 70% 0%, 80% 30%, 75% 60%, 85% 100%, 65% 100%, 50% 70%, 35% 100%, 15% 100%, 25% 60%, 20% 30%);
+  filter: blur(1px);
+}
+
+.athlete-weightlifter::before {
+  content: '';
+  position: absolute;
+  width: 80px;
+  height: 60px;
+  background: linear-gradient(45deg, rgba(236, 72, 153, 0.3), rgba(249, 115, 22, 0.2));
+  clip-path: polygon(10% 20%, 90% 20%, 85% 40%, 70% 50%, 80% 80%, 60% 90%, 40% 90%, 20% 80%, 30% 50%, 15% 40%);
+  filter: blur(1px);
+}
+
+.athlete-yoga::before {
+  content: '';
+  position: absolute;
+  width: 50px;
+  height: 70px;
+  background: linear-gradient(45deg, rgba(16, 185, 129, 0.3), rgba(59, 130, 246, 0.2));
+  clip-path: polygon(40% 0%, 60% 0%, 65% 25%, 55% 40%, 70% 60%, 60% 100%, 40% 100%, 30% 60%, 45% 40%, 35% 25%);
+  filter: blur(1px);
+}
