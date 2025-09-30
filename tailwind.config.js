@@ -33,6 +33,7 @@ export default {
                 'button-float': 'buttonFloat 3s ease-in-out infinite',
                 'stadium-pan': 'stadiumPan 30s ease-in-out infinite',
                 'atmosphere-float': 'atmosphereFloat 25s ease-in-out infinite',
+                'sway': 'sway 3s ease-in-out infinite',
               },
       keyframes: {
         float: {
@@ -84,11 +85,16 @@ export default {
           '75%': { transform: 'scale(1.25) translate(-1%, -0.5%)' },
           '100%': { transform: 'scale(1.1) translate(0, 0)' }
         },
-        atmosphereFloat: {
-          '0%, 100%': { transform: 'translateY(0px) translateX(0px)', opacity: '0.3' },
-          '33%': { transform: 'translateY(-30px) translateX(20px)', opacity: '0.7' },
-          '66%': { transform: 'translateY(15px) translateX(-15px)', opacity: '0.5' }
-        }
+                atmosphereFloat: {
+                  '0%, 100%': { transform: 'translateY(0px) translateX(0px)', opacity: '0.3' },
+                  '33%': { transform: 'translateY(-30px) translateX(20px)', opacity: '0.7' },
+                  '66%': { transform: 'translateY(15px) translateX(-15px)', opacity: '0.5' }
+                },
+                sway: {
+                  '0%, 100%': { transform: 'rotate(0deg)' },
+                  '25%': { transform: 'rotate(2deg)' },
+                  '75%': { transform: 'rotate(-2deg)' }
+                }
       },
       backgroundSize: {
         '300%': '300% 300%',

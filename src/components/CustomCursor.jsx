@@ -4,8 +4,26 @@ const CustomCursor = () => {
   const [cursorPos, setCursorPos] = useState({ x: 0, y: 0 })
   const [cursorType, setCursorType] = useState('default')
   const [isVisible, setIsVisible] = useState(true)
+  const [isCustomCursorEnabled, setIsCustomCursorEnabled] = useState(true)
 
   useEffect(() => {
+    // Check cursor display state
+    const checkCursorState = () => {
+      const cursorDisplay = getComputedStyle(document.documentElement)
+        .getPropertyValue('--cursor-display')
+      setIsCustomCursorEnabled(cursorDisplay !== 'none')
+    }
+
+    // Initial check
+    checkCursorState()
+
+    // Watch for changes
+    const observer = new MutationObserver(checkCursorState)
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['style']
+    })
+
     const handleMouseMove = (e) => {
       setCursorPos({ x: e.clientX, y: e.clientY })
     }
@@ -37,6 +55,7 @@ const CustomCursor = () => {
       document.removeEventListener('mouseenter', handleMouseEnter)
       document.removeEventListener('mouseleave', handleMouseLeave)
       document.removeEventListener('mouseover', handleCursorChange)
+      observer.disconnect()
     }
   }, [])
 
@@ -137,9 +156,14 @@ const CustomCursor = () => {
 
   if (!isVisible) return null
 
+  // Don't render if custom cursor is disabled
+  if (!isCustomCursorEnabled) {
+    return null
+  }
+
   return (
-    <div
-      className="custom-cursor"
+    <div 
+      className={`custom-cursor ${isVisible ? 'opacity-100' : 'opacity-0'}`}
       style={{
         left: cursorPos.x,
         top: cursorPos.y,

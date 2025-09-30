@@ -7,13 +7,40 @@ const CursorToggle = () => {
   useEffect(() => {
     // Toggle custom cursor styles
     if (isCustomCursor) {
+      // Enable custom cursor
       document.body.style.cursor = 'none'
       document.documentElement.style.setProperty('--cursor-display', 'block')
+      // Also hide cursor on all elements
+      const style = document.getElementById('cursor-style')
+      if (style) {
+        style.textContent = '* { cursor: none !important; }'
+      } else {
+        const newStyle = document.createElement('style')
+        newStyle.id = 'cursor-style'
+        newStyle.textContent = '* { cursor: none !important; }'
+        document.head.appendChild(newStyle)
+      }
     } else {
+      // Disable custom cursor and restore default
       document.body.style.cursor = 'auto'
       document.documentElement.style.setProperty('--cursor-display', 'none')
+      // Remove the cursor hiding style
+      const style = document.getElementById('cursor-style')
+      if (style) {
+        style.remove()
+      }
     }
   }, [isCustomCursor])
+
+  // Cleanup on unmount
+  useEffect(() => {
+    return () => {
+      const style = document.getElementById('cursor-style')
+      if (style) {
+        style.remove()
+      }
+    }
+  }, [])
 
   return (
     <button

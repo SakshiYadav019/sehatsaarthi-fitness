@@ -1,9 +1,11 @@
 import React from 'react'
 import { ArrowRight } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
+import { useLanguage } from '../context/LanguageContext'
 
 const Hero = () => {
   const navigate = useNavigate()
+  const { t } = useLanguage()
 
   const handleStartJourney = () => {
     navigate('/features')
@@ -19,11 +21,7 @@ const Hero = () => {
           {/* Main Quote */}
           <div className="space-y-8">
             <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-tight text-white animate-fade-in font-heading tracking-tight text-element">
-              <span className="block animate-slide-up font-bold text-shadow-lg">Train Your Body</span>
-              <span className="block animate-slide-up font-bold meditation-zone text-shadow-lg" style={{animationDelay: '0.2s'}}>Calm Your Mind</span>
-              <span className="block animate-slide-up font-bold text-shadow-lg" style={{animationDelay: '0.4s'}}>
-                Elevate Your Life
-              </span>
+              {t('heroTitle')}
             </h1>
           </div>
 
@@ -45,7 +43,7 @@ const Hero = () => {
               
               {/* Button content */}
               <span className="relative flex items-center space-x-3 z-10 group-hover:scale-105 transition-transform duration-300">
-                <span className="font-medium">Explore Journey</span>
+                <span className="font-medium">{t('heroButton')}</span>
                 <ArrowRight className="w-5 h-5 group-hover:translate-x-2 group-hover:scale-110 transition-all duration-300" />
               </span>
               
